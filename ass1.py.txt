@@ -45,10 +45,10 @@ def EndChat():
 
 def WeatherEffect():
     weather_options = {
-        "☀ Sunny": {"energy": +10, "mood": "🌞 Feeling bright!"},
-        "🌧 Rainy": {"energy": -5, "mood": "🌦 Feeling mellow"},
+        "☀ Sunny": {"energy": +10, "mood": "🌞 sweating!!"},
+        "🌧 Rainy": {"energy": -5, "mood": "🌦 Feeling refreshed"},
         "☁ Cloudy": {"energy": -2, "mood": "☁ Just drifting"},
-        "🌩 Stormy": {"energy": -15, "mood": "⚡ Tense vibes"},
+        "🌩 Stormy": {"energy": -15, "mood": "⚡ scared of lightning"},
         "🌈 Rainbow": {"energy": +20, "mood": "🌈 Magical mood!"}
     }
 
