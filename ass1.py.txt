@@ -130,11 +130,11 @@ def start_simulator():
 
         print("\n💫 What will you do today?")
         print("-----1. Study 📖-----")
-        print("-----2. Eat 🍕-----")
-        print("-----3. Play 🎮-----")
-        print("-----4. Sleep 💤-----")
-        print("-----5. Self-care 🛁-----")
-        print("-----6. Quit 🚪-----")
+        print("-----2. Eat 🍕")
+        print("3. Play 🎮")
+        print("4. Sleep 💤")
+        print("5. Self-care 🛁")
+        print("6. Quit 🚪")
 
         choice = input("Pick 1-6: ")
 
