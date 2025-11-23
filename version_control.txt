@@ -1,0 +1,28 @@
+Version Control (in terms of Git)
+Version control is a system that tracks changes to files over time, so you can:
+
+See what changed
+
+Who changed it
+
+When it changed
+
+Restore older versions if needed
+
+Git is a distributed version control system, meaning every developer has their own full copy of the project history. Git helps teams work together without overwriting each other’s work.
+
+Simple Definition
+
+Version control in Git means keeping a history of your code changes so you can manage, track, and roll back updates easily.
+
+What Git lets you do
+
+Save snapshots of your project (commits)
+
+Go back to any previous version
+
+Work on different features in separate branches
+
+Combine work from multiple people (merging)
+
+Work offline because every copy has full history
