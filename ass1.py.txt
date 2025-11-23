@@ -1,136 +1,167 @@
 import random
+
 # 👤 Profile Setup
 user = {}
+
 # 🎮 Game Stats
 player_stats = {
-"energy": 100,
-"points": 0,
-"mood": "🙂"
+    "energy": 100,
+    "points": 0,
+    "mood": "🙂"
 }
+
 # 💬 Chatbot Responses
 responses = {
-"hi": "Hey bestie! 💕",
-"are you okay": "I’m chill, and you?",
-"bye": "Okay, bye bestie! 🥰"
+    "hi": "Hey bestie! 💕",
+    "are you okay": "I’m chill, and you?",
+    "bye": "Okay, bye bestie! 🥰"
 }
+
 def GreetUser():
-print("💬 BestieBot: Hey bestie! Let’s chat 💖")
-name = input("What’s your name? ")
-age = input("How old are you? ")
-user["name"] = name
-user["age"] = age
-print(f"Aww, hi {name}! Age {age} — cute ✨")
+    print("💬 BestieBot: Hey bestie! Let’s chat 💖")
+    name = input("What’s your name? ")
+    age = input("How old are you? ")
+    user["name"] = name
+    user["age"] = age
+    print(f"Aww, hi {name}! Age {age} — cute ✨")
+
 def GetResponse(user_input):
-user_input = user_input.lower()
-if user_input in responses:
-print("💬 BestieBot:", responses[user_input])
-elif user_input in ["play", "game"]:
-start_game = input("🎮 Wanna play the GenZ Life Simulator? (yes/no): ").lower()
-if start_game == "yes":
-start_simulator()
-else:
-print("💬 BestieBot: Cool, we’ll just talk 💖")
-else:
-print("💬 BestieBot: Hmm… I’m not sure what to say 😬")
+    user_input = user_input.lower()
+    if user_input in responses:
+        print("💬 BestieBot:", responses[user_input])
+
+    elif user_input in ["play", "game"]:
+        start_game = input("🎮 Wanna play the GenZ Life Simulator? (yes/no): ").lower()
+        if start_game == "yes":
+            start_simulator()
+        else:
+            print("💬 BestieBot: Cool, we’ll just talk 💖")
+
+    else:
+        print("💬 BestieBot: Hmm… I’m not sure what to say 😬")
+
 def EndChat():
-print("💬 BestieBot: Bye bestie! Stay dazzling ✨")
+    print("💬 BestieBot: Bye bestie! Stay dazzling ✨")
+
 def WeatherEffect():
-weather_options = {
-"☀ Sunny": {"energy": +10, "mood": "🌞 Feeling bright!"},
-"🌧 Rainy": {"energy": -5, "mood": "🌦 Feeling mellow"},
-"☁ Cloudy": {"energy": -2, "mood": "☁ Just drifting"},
-"🌩 Stormy": {"energy": -15, "mood": "⚡ Tense vibes"},
-"🌈 Rainbow": {"energy": +20, "mood": "🌈 Magical mood!"}
-}
-weather = random.choice(list(weather_options.keys()))
-effect = weather_options[weather]
-player_stats["energy"] += effect["energy"]
-player_stats["mood"] = effect["mood"]
-print(f"\n🌤 Today’s weather: {weather}")
-print(f"✨ Mood: {effect['mood']}")
-print(f"⚡ Energy change: {effect['energy']}")
+    weather_options = {
+        "☀ Sunny": {"energy": +10, "mood": "🌞 Feeling bright!"},
+        "🌧 Rainy": {"energy": -5, "mood": "🌦 Feeling mellow"},
+        "☁ Cloudy": {"energy": -2, "mood": "☁ Just drifting"},
+        "🌩 Stormy": {"energy": -15, "mood": "⚡ Tense vibes"},
+        "🌈 Rainbow": {"energy": +20, "mood": "🌈 Magical mood!"}
+    }
+
+    weather = random.choice(list(weather_options.keys()))
+    effect = weather_options[weather]
+
+    player_stats["energy"] += effect["energy"]
+    player_stats["mood"] = effect["mood"]
+
+    print(f"\n🌤 Today’s weather: {weather}")
+    print(f"✨ Mood: {effect['mood']}")
+    print(f"⚡ Energy change: {effect['energy']}")
+
 def ShowStatus():
-print("\n📊 Your Stats:")
-print(f"⚡ Energy: {player_stats['energy']}")
-print(f"⭐ Points: {player_stats['points']}")
-print(f"😌 Mood: {player_stats['mood']}\n")
+    print("\n📊 Your Stats:")
+    print(f"⚡ Energy: {player_stats['energy']}")
+    print(f"⭐ Points: {player_stats['points']}")
+    print(f"😌 Mood: {player_stats['mood']}\n")
+
 def UpdateStats(activity):
-if activity == "study":
-player_stats["energy"] -= 20
-player_stats["points"] += 10
-player_stats["mood"] = "📖 Feeling studious"
-print("You crammed some study time! 🔍") 
-elif activity == "eat":
-player_stats["energy"] += 15
-player_stats["mood"] = "🍔 Yummy energy!"
-print("You ate something tasty! 😋")
-elif activity == "play":
-player_stats["energy"] -= 10
-player_stats["points"] += 5
-player_stats["mood"] = "🎮 Gaming time!"
-print("You played games! 🎯")
-elif activity == "sleep":
-player_stats["energy"] = 100
-player_stats["mood"] = "💤 Refreshed"
-print("You slept super well 😴")
-elif activity == "self-care":
-player_stats["energy"] += 10
-player_stats["points"] += 5
-player_stats["mood"] = "🛁 Pampered self"
-print("You treated yourself 💆")
-else:
-print("That action doesn’t match 😅")
-ShowStatus()
+    if activity == "study":
+        player_stats["energy"] -= 20
+        player_stats["points"] += 10
+        player_stats["mood"] = "📖 Feeling studious"
+        print("You crammed some study time! 🔍")
+
+    elif activity == "eat":
+        player_stats["energy"] += 15
+        player_stats["mood"] = "🍔 Yummy energy!"
+        print("You ate something tasty! 😋")
+
+    elif activity == "play":
+        player_stats["energy"] -= 10
+        player_stats["points"] += 5
+        player_stats["mood"] = "🎮 Gaming time!"
+        print("You played games! 🎯")
+
+    elif activity == "sleep":
+        player_stats["energy"] = 100
+        player_stats["mood"] = "💤 Refreshed"
+        print("You slept super well 😴")
+
+    elif activity == "self-care":
+        player_stats["energy"] += 10
+        player_stats["points"] += 5
+        player_stats["mood"] = "🛁 Pampered self"
+        print("You treated yourself 💆")
+
+    else:
+        print("That action doesn’t match 😅")
+
+    ShowStatus()
+
 def EndGame():
-print("\n📌 Game Over Summary:")
-print(f"✨ Total Points: {player_stats['points']}")
-print(f"⚡ Final Energy: {player_stats['energy']}")
-print(f"😌 Final Mood: {player_stats['mood']}")
-print("💖 You lived your GenZ life—bye!")
+    print("\n📌 Game Over Summary:")
+    print(f"✨ Total Points: {player_stats['points']}")
+    print(f"⚡ Final Energy: {player_stats['energy']}")
+    print(f"😌 Final Mood: {player_stats['mood']}")
+    print("💖 You lived your GenZ life—bye!")
+
 def DailyChallenge():
-challenges = [
-"Share a random thought 📸",
-"Tell a compliment to someone 💬",
-"Pause for 5 minutes of calm 🧘",
-"Message someone you miss 📱",
-"Do 10 squats 🤸"
-]
-challenge = random.choice(challenges)
-print(f"📅 Daily Challenge: {challenge}")
+    challenges = [
+        "Share a random thought 📸",
+        "Tell a compliment to someone 💬",
+        "Pause for 5 minutes of calm 🧘",
+        "Message someone you miss 📱",
+        "Do 10 squats 🤸"
+    ]
+
+    challenge = random.choice(challenges)
+    print(f"📅 Daily Challenge: {challenge}")
+
 def start_simulator():
-print("\n🎉 Welcome to GenZ Life Simulator 🎉")
-DailyChallenge()
-while True:
-WeatherEffect()
-print("\n💫 What will you do today?")
-print("1. Study 📖")
-print("2. Eat 🍕")
-print("3. Play 🎮")
-print("4. Sleep 💤")
-print("5. Self-care 🛁")
-print("6. Quit 🚪")
-choice = input("Pick 1‑6: ")
-if choice == "1":
-UpdateStats("study")
-elif choice == "2":
-UpdateStats("eat")
-elif choice == "3":
-UpdateStats("play")
-elif choice == "4":
-UpdateStats("sleep")
-elif choice == "5":
-UpdateStats("self-care")
-elif choice == "6":
-EndGame()
-break
-else:
-print("Pick a number from 1 to 6 😬")
+    print("\n🎉 Welcome to GenZ Life Simulator 🎉")
+    DailyChallenge()
+
+    while True:
+        WeatherEffect()
+
+        print("\n💫 What will you do today?")
+        print("1. Study 📖")
+        print("2. Eat 🍕")
+        print("3. Play 🎮")
+        print("4. Sleep 💤")
+        print("5. Self-care 🛁")
+        print("6. Quit 🚪")
+
+        choice = input("Pick 1-6: ")
+
+        if choice == "1":
+            UpdateStats("study")
+        elif choice == "2":
+            UpdateStats("eat")
+        elif choice == "3":
+            UpdateStats("play")
+        elif choice == "4":
+            UpdateStats("sleep")
+        elif choice == "5":
+            UpdateStats("self-care")
+        elif choice == "6":
+            EndGame()
+            break
+        else:
+            print("Pick a number from 1 to 6 😬")
+
+# Start Chat
 GreetUser()
 print("\n💬 You can chat with me (type 'bye' to exit)")
+
 while True:
-user_input = input("You: ")
-if user_input.lower() == "bye":
-EndChat()
-break
-else:
-GetResponse(user_input)
+    user_input = input("You: ")
+    if user_input.lower() == "bye":
+        EndChat()
+        break
+    else:
+        GetResponse(user_input)
